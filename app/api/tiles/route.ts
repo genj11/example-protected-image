@@ -40,7 +40,10 @@ export async function GET(request: NextRequest) {
     : undefined;
 
   if (!imagePath) {
-    return NextResponse.json({ error: "image parameter required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "image parameter required" },
+      { status: 400 },
+    );
   }
 
   try {
@@ -110,6 +113,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(response);
   } catch (error) {
     console.error("Error processing image:", error);
-    return NextResponse.json({ error: "Failed to process image" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to process image" },
+      { status: 500 },
+    );
   }
 }

@@ -5,7 +5,8 @@ import crypto from "node:crypto";
 // =============================================================================
 
 // Secret key for signing (in production, use environment variable)
-const SECRET_KEY = process.env.IMAGE_SIGNING_SECRET || "dev-secret-key-change-in-production";
+const SECRET_KEY =
+  process.env.IMAGE_SIGNING_SECRET || "dev-secret-key-change-in-production";
 
 // Token expiry time in milliseconds (default: 30 seconds)
 const TOKEN_EXPIRY_MS = 30 * 1000;
@@ -27,7 +28,10 @@ function generateSignature(data: string): string {
 /**
  * Create a signed token for image access
  */
-export function createSignedToken(imagePath: string, sessionId: string): SignedToken {
+export function createSignedToken(
+  imagePath: string,
+  sessionId: string,
+): SignedToken {
   const expires = Date.now() + TOKEN_EXPIRY_MS;
   const data = `${imagePath}:${expires}:${sessionId}`;
   const signature = generateSignature(data);
@@ -43,7 +47,10 @@ export function createSignedToken(imagePath: string, sessionId: string): SignedT
 /**
  * Verify a signed token
  */
-export function verifySignedToken(token: SignedToken, currentSessionId: string): { valid: boolean; error?: string } {
+export function verifySignedToken(
+  token: SignedToken,
+  currentSessionId: string,
+): { valid: boolean; error?: string } {
   // Check expiry
   if (Date.now() > token.expires) {
     return { valid: false, error: "Token expired" };

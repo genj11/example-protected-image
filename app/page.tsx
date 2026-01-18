@@ -12,7 +12,7 @@ import ProtectedImage, {
 const MODES: {
   value: ProtectionMode;
   label: string;
-  level: string;
+  type: string;
   description: string;
   protections: string[];
   vulnerabilities: string[];
@@ -20,7 +20,7 @@ const MODES: {
   {
     value: "img",
     label: "Basic <img>",
-    level: "Lv.0",
+    type: "Type.0",
     description: "通常の<img>タグ。保護なし。",
     protections: [],
     vulnerabilities: [
@@ -32,7 +32,7 @@ const MODES: {
   {
     value: "canvas",
     label: "Canvas描画",
-    level: "Lv.1",
+    type: "Type.1",
     description: "Canvas描画 + 基本保護（右クリック/ドラッグ/選択無効）",
     protections: [
       "右クリック無効",
@@ -46,10 +46,10 @@ const MODES: {
   {
     value: "tiles",
     label: "タイル分割",
-    level: "Lv.2",
+    type: "Type.2",
     description: "画像をN×Mタイルに分割してランダム順で取得・復元",
     protections: [
-      "前述の全て",
+      "Type.1の保護",
       "Network取得してもバラバラ",
       "自動DLツール対策",
     ],
@@ -58,29 +58,37 @@ const MODES: {
   {
     value: "watermark",
     label: "ウォーターマーク",
-    level: "Lv.3",
+    type: "Type.3",
     description: "ユーザーID焼き込み（動的位置・透過度）",
     protections: [
-      "前述の全て",
+      "Type.1の保護",
       "スクショにもIDが残る",
       "流出時に追跡可能",
       "心理的抑止効果",
     ],
-    vulnerabilities: ["技術的には撮影可能", "IDを消す作業が必要"],
+    vulnerabilities: [
+      "技術的には撮影可能",
+      "IDを消す作業が必要",
+      "タイル分割なし",
+    ],
   },
   {
     value: "signed",
     label: "署名付きURL",
-    level: "Lv.4",
+    type: "Type.4",
     description: "画像URL直リンク対策（短命トークン + セッション検証）",
     protections: [
-      "前述の全て",
+      "Type.1の保護",
       "URL直リンク共有しても30秒で期限切れ",
       "別ブラウザ/セッションからアクセス不可",
       "自動スクレイピング・ボット対策",
       "外部サイトへの埋め込み防止",
     ],
-    vulnerabilities: ["スクショは止められない", "同一セッション内では有効"],
+    vulnerabilities: [
+      "スクショは止められない",
+      "同一セッション内では有効",
+      "タイル/ウォーターマークなし",
+    ],
   },
 ];
 
@@ -105,13 +113,16 @@ function SecurityChecklist({ mode }: { mode: ProtectionMode }) {
         <CheckItem
           label="DevTools/Networkで元データ取れる？"
           target="技術者想定"
-          blocked={mode === "tiles" || mode === "watermark" || mode === "signed"}
+          blocked={
+            mode === "tiles" || mode === "watermark" || mode === "signed"
+          }
           partial={mode === "canvas"}
         />
         <CheckItem
           label="OSスクショで中身写る？"
           target="最終壁"
           blocked={false}
+          partial={mode === "watermark"}
           note={mode === "watermark" ? "IDが焼き込まれる" : undefined}
         />
       </div>
@@ -210,7 +221,7 @@ export default function Home() {
           <p className="text-zinc-600 dark:text-zinc-400">
             保護レベルを切り替えて、各手法の効果を検証できます
           </p>
-          <div className="flex justify-center gap-2 pt-2">
+          <div className="flex flex-wrap justify-center items-center gap-2 pt-2">
             <a
               href="/test/img"
               className="text-sm px-3 py-1.5 rounded-md bg-zinc-200 dark:bg-zinc-700 hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-colors"
@@ -241,6 +252,13 @@ export default function Home() {
             >
               /test/signed
             </a>
+            <span className="text-zinc-300 dark:text-zinc-600 mx-1">|</span>
+            <a
+              href="/test/screenshot"
+              className="text-sm font-medium px-3 py-1.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 hover:bg-amber-200 dark:hover:bg-amber-800/50 transition-colors"
+            >
+              なぜスクショは防げない？
+            </a>
           </div>
         </header>
 
@@ -260,7 +278,7 @@ export default function Home() {
                 }`}
               >
                 <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
-                  {m.level}
+                  {m.type}
                 </div>
                 <div className="font-bold text-zinc-900 dark:text-zinc-100">
                   {m.label}
@@ -314,7 +332,8 @@ export default function Home() {
                 />
               </div>
               <p className="text-xs text-zinc-500 mt-3 text-center">
-                ※ この画像に対して右クリック、ドラッグ、DevTools確認を試してください
+                ※
+                この画像に対して右クリック、ドラッグ、DevTools確認を試してください
               </p>
             </div>
           </div>

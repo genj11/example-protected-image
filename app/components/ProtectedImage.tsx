@@ -6,7 +6,12 @@ import { useEffect, useRef, useState, useCallback } from "react";
 // Types
 // =============================================================================
 
-export type ProtectionMode = "img" | "canvas" | "tiles" | "watermark" | "signed";
+export type ProtectionMode =
+  | "img"
+  | "canvas"
+  | "tiles"
+  | "watermark"
+  | "signed";
 
 export interface ProtectedImageProps {
   src: string;
@@ -162,7 +167,10 @@ function CanvasModeRenderer({
   }, [dimensions, loading]);
 
   return (
-    <div className="relative" style={{ minWidth: dimensions.width, minHeight: dimensions.height }}>
+    <div
+      className="relative"
+      style={{ minWidth: dimensions.width, minHeight: dimensions.height }}
+    >
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800">
           <span className="text-zinc-500">Loading...</span>
@@ -263,7 +271,10 @@ function TilesModeRenderer({
           const tile = tiles[i];
 
           // Build tile URL with random-looking ID
-          const tileUrl = new URL(`/api/tiles/${tile.id}`, window.location.origin);
+          const tileUrl = new URL(
+            `/api/tiles/${tile.id}`,
+            window.location.origin,
+          );
           tileUrl.searchParams.set("image", src);
           tileUrl.searchParams.set("x", tile.x.toString());
           tileUrl.searchParams.set("y", tile.y.toString());
@@ -348,7 +359,12 @@ function WatermarkModeRenderer({
   const dimensionsRef = useRef({ width: 300, height: 200 });
 
   const drawWatermark = useCallback(
-    (ctx: CanvasRenderingContext2D, time: number, width: number, height: number) => {
+    (
+      ctx: CanvasRenderingContext2D,
+      time: number,
+      width: number,
+      height: number,
+    ) => {
       // Dynamic position based on time
       const period = 10000; // 10 seconds for full cycle
       const phase = (time % period) / period;
@@ -403,7 +419,7 @@ function WatermarkModeRenderer({
 
       ctx.restore();
     },
-    [watermarkText]
+    [watermarkText],
   );
 
   useEffect(() => {
@@ -482,7 +498,13 @@ function WatermarkModeRenderer({
   }, [src, maxWidth, drawWatermark]);
 
   return (
-    <div className="relative" style={{ minWidth: dimensions.width || 300, minHeight: dimensions.height || 200 }}>
+    <div
+      className="relative"
+      style={{
+        minWidth: dimensions.width || 300,
+        minHeight: dimensions.height || 200,
+      }}
+    >
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800">
           <span className="text-zinc-500">Loading...</span>
@@ -522,7 +544,9 @@ function SignedModeRenderer({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dimensions, setDimensions] = useState({ width: 300, height: 200 });
-  const [tokenInfo, setTokenInfo] = useState<{ expiresIn: number } | null>(null);
+  const [tokenInfo, setTokenInfo] = useState<{ expiresIn: number } | null>(
+    null,
+  );
   const bitmapRef = useRef<ImageBitmap | null>(null);
 
   // Effect to fetch signed token and load image
@@ -547,7 +571,10 @@ function SignedModeRenderer({
         setTokenInfo({ expiresIn: tokenData.expiresIn });
 
         // Step 2: Fetch image using signed token
-        const imageUrl = new URL(`/api/signed-image/${tokenData.token}`, window.location.origin);
+        const imageUrl = new URL(
+          `/api/signed-image/${tokenData.token}`,
+          window.location.origin,
+        );
         if (maxWidth) {
           imageUrl.searchParams.set("maxWidth", maxWidth.toString());
         }
@@ -618,7 +645,10 @@ function SignedModeRenderer({
   }, [dimensions, loading]);
 
   return (
-    <div className="relative" style={{ minWidth: dimensions.width, minHeight: dimensions.height }}>
+    <div
+      className="relative"
+      style={{ minWidth: dimensions.width, minHeight: dimensions.height }}
+    >
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800">
           <span className="text-zinc-500">Loading (signed)...</span>

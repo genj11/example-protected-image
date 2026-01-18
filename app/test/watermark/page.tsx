@@ -10,7 +10,7 @@ export default function WatermarkTestPage() {
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Lv.3: Dynamic Watermark
+          Type.3: Dynamic Watermark
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">
           ユーザーIDを動的に焼き込み。流出時の追跡・心理的抑止効果。

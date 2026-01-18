@@ -11,7 +11,10 @@ export async function GET(request: NextRequest) {
   const imagePath = searchParams.get("image");
 
   if (!imagePath) {
-    return NextResponse.json({ error: "image parameter required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "image parameter required" },
+      { status: 400 },
+    );
   }
 
   // Get or create session ID from cookie

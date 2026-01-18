@@ -11,7 +11,7 @@ import fs from "node:fs/promises";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ token: string }> }
+  { params }: { params: Promise<{ token: string }> },
 ) {
   const { token: encodedToken } = await params;
   const searchParams = request.nextUrl.searchParams;
@@ -22,7 +22,10 @@ export async function GET(
   // Decode and verify token
   const token = decodeToken(encodedToken);
   if (!token) {
-    return NextResponse.json({ error: "Invalid token format" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid token format" },
+      { status: 400 },
+    );
   }
 
   // Get session ID from cookie
@@ -69,12 +72,12 @@ export async function GET(
     // Convert to PNG for consistency
     const imageBuffer = await imageProcessor.png().toBuffer();
 
-    return new NextResponse(imageBuffer, {
+    return new NextResponse(new Uint8Array(imageBuffer), {
       headers: {
         "Content-Type": "image/png",
         "Cache-Control": "no-store, no-cache, must-revalidate",
-        "Pragma": "no-cache",
-        "Expires": "0",
+        Pragma: "no-cache",
+        Expires: "0",
       },
     });
   } catch (error) {

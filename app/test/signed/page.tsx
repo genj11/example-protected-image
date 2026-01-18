@@ -30,12 +30,13 @@ export default function SignedTestPage() {
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Lv.4: Signed URL + Session Validation
+          Type.4: Signed URL + Session Validation
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">
           <strong>画像URLの直リンク共有・スクレイピング対策。</strong>
           <br />
-          短命トークン（30秒）+ セッション検証で、URLを共有されても別ブラウザ/別セッションからはアクセス不可。
+          短命トークン（30秒）+
+          セッション検証で、URLを共有されても別ブラウザ/別セッションからはアクセス不可。
         </p>
       </div>
 
@@ -70,9 +71,18 @@ export default function SignedTestPage() {
       <div className="bg-orange-50 dark:bg-orange-950 rounded-xl p-4 mb-6 text-sm">
         <strong>この対策が防ぐもの:</strong>
         <ul className="mt-2 space-y-1 text-zinc-700 dark:text-zinc-300">
-          <li>- <strong>URL直リンク共有:</strong> SNSやチャットでURLを共有されても、別ユーザーはアクセス不可</li>
-          <li>- <strong>自動スクレイピング:</strong> ボットが画像URLを収集しても、トークン期限切れで取得不可</li>
-          <li>- <strong>外部サイトへの埋め込み:</strong> 画像URLを別サイトに貼られても表示されない</li>
+          <li>
+            - <strong>URL直リンク共有:</strong>{" "}
+            SNSやチャットでURLを共有されても、別ユーザーはアクセス不可
+          </li>
+          <li>
+            - <strong>自動スクレイピング:</strong>{" "}
+            ボットが画像URLを収集しても、トークン期限切れで取得不可
+          </li>
+          <li>
+            - <strong>外部サイトへの埋め込み:</strong>{" "}
+            画像URLを別サイトに貼られても表示されない
+          </li>
         </ul>
       </div>
 
@@ -89,7 +99,9 @@ export default function SignedTestPage() {
 
       {/* Token URL Demo */}
       <div className="bg-zinc-900 text-green-400 rounded-xl p-4 mb-6 font-mono text-xs overflow-x-auto">
-        <div className="text-zinc-500 mb-2"># 署名付きURL例（30秒で期限切れ）:</div>
+        <div className="text-zinc-500 mb-2">
+          # 署名付きURL例（30秒で期限切れ）:
+        </div>
         {tokenUrl ? (
           <div className="flex items-center gap-2">
             <code className="break-all flex-1">{tokenUrl}</code>

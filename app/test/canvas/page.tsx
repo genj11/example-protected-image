@@ -5,7 +5,7 @@ export default function CanvasTestPage() {
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Lv.1: Canvas + Basic Protection
+          Type.1: Canvas + Basic Protection
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">
           Canvas描画 + 右クリック/ドラッグ/選択/長押し無効化
@@ -44,7 +44,9 @@ export default function CanvasTestPage() {
         <strong>ポイント:</strong>
         <ul className="mt-2 space-y-1 text-zinc-700 dark:text-zinc-300">
           <li>- DOMに &lt;img&gt; タグは存在しない（Canvas描画）</li>
-          <li>- contextmenu, dragstart, touchstart イベントを preventDefault</li>
+          <li>
+            - contextmenu, dragstart, touchstart イベントを preventDefault
+          </li>
           <li>- user-select: none で選択も無効化</li>
         </ul>
       </div>

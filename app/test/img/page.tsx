@@ -5,7 +5,7 @@ export default function ImgTestPage() {
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Lv.0: Basic &lt;img&gt; Tag
+          Type.0: Basic &lt;img&gt; Tag
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">
           通常の&lt;img&gt;タグ。保護なし。ベースライン比較用。

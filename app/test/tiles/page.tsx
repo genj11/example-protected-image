@@ -5,7 +5,7 @@ export default function TilesTestPage() {
     <div className="max-w-4xl mx-auto py-8 px-4">
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-          Lv.2: Server-side Tile Splitting
+          Type.2: Server-side Tile Splitting
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">
           サーバー側で画像をN×Mタイルに分割。Networkで取得してもバラバラ。

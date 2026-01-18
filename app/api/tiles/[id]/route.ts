@@ -9,7 +9,7 @@ import fs from "node:fs/promises";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   const searchParams = request.nextUrl.searchParams;
@@ -24,7 +24,10 @@ export async function GET(
     : undefined;
 
   if (!imagePath) {
-    return NextResponse.json({ error: "image parameter required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "image parameter required" },
+      { status: 400 },
+    );
   }
 
   // Validate id format (should be alphanumeric)
@@ -78,7 +81,7 @@ export async function GET(
       .toBuffer();
 
     // Return the tile as PNG
-    return new NextResponse(tileBuffer, {
+    return new NextResponse(new Uint8Array(tileBuffer), {
       headers: {
         "Content-Type": "image/png",
         "Cache-Control": "private, max-age=60",
@@ -88,6 +91,9 @@ export async function GET(
     });
   } catch (error) {
     console.error("Error extracting tile:", error);
-    return NextResponse.json({ error: "Failed to extract tile" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to extract tile" },
+      { status: 500 },
+    );
   }
 }
