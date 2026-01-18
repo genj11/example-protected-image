@@ -26,9 +26,21 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
-        {children}
+        <main className="flex-1">{children}</main>
+        <footer className="text-center text-xs text-zinc-400 dark:text-zinc-600 py-4">
+          イラスト素材サイト「
+          <a
+            href="https://hiyokoyarou.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-zinc-600 dark:hover:text-zinc-400"
+          >
+            ぴよたそ
+          </a>
+          」のイラストを利用しています。
+        </footer>
       </body>
     </html>
   );
